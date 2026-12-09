@@ -38,9 +38,21 @@ export default defineConfig({
   /* Configure projects for major browsers */
   projects: [
     {
-      name: 'api testing',
+      name: 'DEV',
       use: {
-
+        baseURL: process.env.DEV_URL
+      },
+    },
+    {
+      name: 'STAGING',
+      use: {
+        baseURL: process.env.STAGING_URL
+      },
+    },
+    {
+      name: 'QA',
+      use: {
+        baseURL: process.env.QA_URL
       },
     },
 

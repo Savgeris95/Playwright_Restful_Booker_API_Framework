@@ -6,7 +6,7 @@ test('TC01 – Generate authentication token', async ({ api }) => {
 
     // Send a POST request to generate an authentication token using the credentials stored in the .env file
     const response = await api
-        .apiUrl('https://restful-booker.herokuapp.com/auth')
+        .apiUrl(process.env.AUTH_URL!)
         .apiBody({
             username: process.env.USER_NAME,
             password: process.env.PASSWORD
@@ -28,7 +28,7 @@ test('TC02 – Generate token with invalid credentials', async ({ api }) => {
 
     // Send a POST request using invalid username and password credentials
     const response = await api
-        .apiUrl('https://restful-booker.herokuapp.com/auth')
+        .apiUrl(process.env.AUTH_URL!)
         .apiBody({
             username: 'invalid-user',
             password: 'invalid-password'
