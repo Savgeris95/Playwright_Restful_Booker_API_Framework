@@ -1,8 +1,5 @@
-
-import { APIRequestContext, expect } from "@playwright/test"
+import { APIRequestContext } from "@playwright/test"
 import { ApiLogger } from "./api-logger"
-
-
 
 export class RequestHandler {
 
@@ -21,8 +18,8 @@ export class RequestHandler {
     // Optional path that will be appended to the base URL
     private path?: string
 
-    // Default API endpoint used when no custom URL is provided
-    private baseUrl: string = 'https://restful-booker.herokuapp.com/booking'
+    // Store the default API base URL from the Playwright configuration
+    private baseUrl: string 
 
     // Playwright APIRequestContext used to send HTTP requests
     private request: APIRequestContext
@@ -34,10 +31,11 @@ export class RequestHandler {
     private apiLogger: ApiLogger
 
     // Initialize the RequestHandler with the required dependencies
-    constructor(request: APIRequestContext, authToken: string, errorInfoLogger: ApiLogger) {
+    constructor(request: APIRequestContext, authToken: string, errorInfoLogger: ApiLogger, url: any) {
         this.request = request
         this.authToken = authToken
         this.apiLogger = errorInfoLogger
+        this.baseUrl = url
     }
 
     // Set the request path and return the current instance to allow method chaining
@@ -72,6 +70,7 @@ export class RequestHandler {
 
     // Send a GET request and validate the expected HTTP status code
     async getRequest(expectedStatusCode: number) {
+
         // Construct the final URL using the configured URL, path and query parameters
         const url = this.getUrl()
 
@@ -105,6 +104,7 @@ export class RequestHandler {
 
     // Send a POST request and validate the expected HTTP status code
     async postRequest(expectedStatusCode: number) {
+
         // Construct the final request URL
         const url = this.getUrl()
 
@@ -126,7 +126,6 @@ export class RequestHandler {
             this.apiLogger.responseDetails(actualStatusCode)
         }
 
-
         // Verify that the actual status code matches the expected status code
         this.statusCodeValidator(actualStatusCode, expectedStatusCode, this.postRequest)
 
@@ -139,6 +138,7 @@ export class RequestHandler {
 
     // Send a PUT request and validate the expected HTTP status code
     async putRequest(expectedStatusCode: number) {
+
         // Construct the final request URL
         const url = this.getUrl()
 
@@ -210,7 +210,7 @@ export class RequestHandler {
     // Construct the final URL by combining the base URL, optional path and query parameters
     private getUrl() {
 
-        // Use the custom URL if provided; otherwise, use the default base URL
+        // Use the custom URL if provided; otherwise, use the base URL from the Playwright configuration
         // Append the path if it exists
         const url = new URL(`${this.url || this.baseUrl}/${this.path || ''}`)
 
@@ -222,7 +222,6 @@ export class RequestHandler {
         // Return the final URL as a string
         return url.toString()
     }
-
 
     // Validate the actual HTTP status code against the expected status code
     statusCodeValidator(actualStatusCode: number, expectedStatusCode: number, callingFunction: Function) {
@@ -244,13 +243,12 @@ export class RequestHandler {
 
             // Throw the custom error to stop execution and report the status code mismatch
             throw error
-
         }
     }
 
-
     // Reset the stored request configuration after each API call
     cleanUpFields() {
+
         // Clear query parameters
         this.queryParams = {}
 
@@ -263,9 +261,7 @@ export class RequestHandler {
         // Clear path
         this.path = ''
 
-        // Clear url
+        // Clear custom URL
         this.url = ''
     }
-
-
 }

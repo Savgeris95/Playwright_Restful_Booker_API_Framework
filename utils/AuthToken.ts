@@ -15,7 +15,7 @@ export class AuthToken{
     async getAuthToken(){
 
         // Send a POST request to the authentication endpoint with the username and password
-        const responseGetAuthToken = await this.request.post('https://restful-booker.herokuapp.com/auth', {
+        const responseGetAuthToken = await this.request.post(process.env.AUTH_URL!, {
             data: {
                 "username": process.env.USER_NAME,
                 "password": process.env.PASSWORD
