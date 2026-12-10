@@ -1,4 +1,3 @@
-
 import { expect, test } from '../fixtures/apiHandlerFixture';
 import { validate_Schema } from '../utils/schema-validator';
 import { createBookingDataGenerator } from '../utils/data-generator';

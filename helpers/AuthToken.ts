@@ -1,6 +1,6 @@
 
 import { APIRequestContext } from "@playwright/test";
-import { validate_Schema } from "./schema-validator";
+import { validate_Schema } from "../utils/schema-validator";
 
 export class AuthToken{
 
