@@ -1,28 +1,8 @@
 import { expect, test } from '../fixtures/apiHandlerFixture';
-import { RequestHandler } from '../utils/request-handler';
 import { validate_Schema } from '../utils/schema-validator';
 import { createBookingDataGenerator } from '../utils/data-generator';
+import { createBooking } from '../helpers/createBooking';
 
-// Helper function to create a new booking and return its ID
-async function createBooking(api: RequestHandler): Promise<number> {
-
-    // Generate random booking data
-    const bookingData = createBookingDataGenerator();
-
-    // Send a POST request to create a new booking
-    const response = await api
-        .apiBody(bookingData)
-        .postRequest(200);
-
-    // Convert the API response into JSON format
-    const responseJson = await response.json();
-
-    // Validate the response body against the expected JSON schema
-    await validate_Schema('POST_CreateBooking', responseJson);
-
-    // Return the ID of the newly created booking
-    return responseJson.bookingid;
-}
 
 // Group of tests covering successful PUT request scenarios
 test.describe('Happy Path Tests', () => {
@@ -30,7 +10,7 @@ test.describe('Happy Path Tests', () => {
     test('TC01 - Update booking with valid data', async ({ api }) => {
 
         // Create a new booking and retrieve its ID
-        const bookingId = await createBooking(api);
+        const { bookingid: bookingId} = await createBooking(api);
 
         // Generate new random data to update the existing booking
         const updatedBookingData = createBookingDataGenerator();
@@ -63,7 +43,7 @@ test.describe('Negative Scenario Tests', () => {
     test('TC02 - Update non-existing booking', async ({ api }) => {
 
         // Create a new booking and retrieve its ID
-        const bookingId = await createBooking(api);
+        const { bookingid: bookingId} = await createBooking(api);
 
         // Delete the booking so that it no longer exists
         await api
@@ -80,7 +60,7 @@ test.describe('Negative Scenario Tests', () => {
     test('TC03 - Update booking with invalid authentication', async ({ api }) => {
 
         // Create a new booking and retrieve its ID
-        const bookingId = await createBooking(api);
+        const { bookingid: bookingId} = await createBooking(api);
 
         // Replace the valid authentication token with an invalid token
         Object.defineProperty(api, 'authToken', { value: 'invalid-token' });
@@ -95,7 +75,7 @@ test.describe('Negative Scenario Tests', () => {
     test('TC04 - Update booking with invalid data', async ({ api }) => {
 
         // Create a new booking and retrieve its ID
-        const bookingId = await createBooking(api);
+        const { bookingid: bookingId} = await createBooking(api);
 
         // Generate booking data to use in the update request
         const generatedBookingData = createBookingDataGenerator();

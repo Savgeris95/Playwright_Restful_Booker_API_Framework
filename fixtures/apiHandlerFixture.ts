@@ -1,6 +1,6 @@
 import { test as base } from '@playwright/test';
 import { RequestHandler } from '../utils/request-handler';
-import { AuthToken } from '../utils/AuthToken';
+import { AuthToken } from '../helpers/AuthToken';
 import { ApiLogger } from '../utils/api-logger';
 
 // Define the custom fixture types used in the test setup
