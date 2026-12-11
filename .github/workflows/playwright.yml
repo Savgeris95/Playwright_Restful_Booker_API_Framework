@@ -14,6 +14,9 @@ env:
     USER_NAME: ${{secrets.USER_NAME}}
     PASSWORD: ${{secrets.PASSWORD}}
     AUTH_URL: ${{secrets.AUTH_URL}}
+    DEV_URL: ${{secrets.DEV_URL}}
+    STAGE_URL: ${{secrets.STAGE_URL}}
+    QA_URL: ${{secrets.QA_URL}}
 jobs:
     playwright-all-tests:
         if: github.event_name != 'schedule'
