@@ -25,10 +25,8 @@ jobs:
                   node-version: lts/*
             - name: Install dependencies
               run: npm ci
-            - name: Install Playwright Browsers
-              run: npx playwright install --with-deps
             - name: Run Playwright tests
-              run: npx playwright test
+              run: npx playwright test --project=DEV
             - uses: actions/upload-artifact@v5
               if: ${{ !cancelled() }}
               with:
@@ -45,10 +43,8 @@ jobs:
                   node-version: lts/*
             - name: Install dependencies
               run: npm ci
-            - name: Install Playwright Browsers
-              run: npx playwright install --with-deps
             - name: Run Playwright tests
-              run: npx playwright test tests/authentication.spec.ts tests/createBooking.spec.ts tests/deleteBooking.spec.ts
+              run: npx playwright test tests/authentication.spec.ts tests/createBooking.spec.ts tests/deleteBooking.spec.ts --project=DEV
             - uses: actions/upload-artifact@v5
               if: ${{ !cancelled() }}
               with:
@@ -65,10 +61,8 @@ jobs:
                   node-version: lts/*
             - name: Install dependencies
               run: npm ci
-            - name: Install Playwright Browsers
-              run: npx playwright install --with-deps
             - name: Run Playwright tests
-              run: npx playwright test tests/getBooking.spec.ts tests/smoke.spec.ts tests/updateBooking.spec.ts
+              run: npx playwright test tests/getBooking.spec.ts tests/smoke.spec.ts tests/updateBooking.spec.ts --project=DEV
             - uses: actions/upload-artifact@v5
               if: ${{ !cancelled() }}
               with:
